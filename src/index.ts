@@ -5,6 +5,7 @@ import { seedAdminRoles } from './bootstrap/seed-admin-roles';
 import { ensurePublicApiToken } from './bootstrap/ensure-public-api-token';
 import { seedContent, seedLegalDocuments } from './bootstrap/seed-content';
 import { seedPhotoCredits } from './bootstrap/seed-photo-credits';
+import { copyCaptionCreditsToPhotoCredit, clearCaptionsThatAreCredits } from './bootstrap/media-photo-credits';
 import { migrateBlogCategories } from './bootstrap/migrate-blog-categories';
 import { registerCategoryGuards } from './bootstrap/category-guards';
 import { registerRichTextSync } from './bootstrap/rich-text-sync';
@@ -68,11 +69,17 @@ export default {
       await seedLegalDocuments(strapi);
     }
 
+    // Media Library: Caption and Photo credit are separate fields
+    // (2026-11-27). Copy the credits that lived in `caption` into
+    // `photoCredit` once; blank the duplicated captions only when asked.
+    await copyCaptionCreditsToPhotoCredit(strapi);
+    await clearCaptionsThatAreCredits(strapi);
+
     // 6. Optional: fill in photo credits on Media Library files whose
-    //    caption is empty and whose filename carries a photographer
+    //    Photo credit is empty and whose filename carries a photographer
     //    (`Benjamin-Lehman-Unsplash.jpg`). Never overwrites an editor's
-    //    caption, never invents an attribution. Safe to run any time; it is
-    //    scoped to media captions and touches no page content.
+    //    credit, never invents an attribution. Safe to run any time; it is
+    //    scoped to media credits and touches no page content.
     if (String(process.env.RESEED_CREDITS || '').toLowerCase() === 'true') {
       strapi.log.info('[bootstrap] RESEED_CREDITS=true — filling blank photo credits.');
       await seedPhotoCredits(strapi);

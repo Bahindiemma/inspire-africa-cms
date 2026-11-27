@@ -9,7 +9,8 @@
     "build": "strapi build",
     "strapi": "strapi",
     "seed:roles": "strapi exec ts-node src/bootstrap/seed-roles.ts",
-    "test:smoke": "bash scripts/smoke-test.sh"
+    "test:smoke": "bash scripts/smoke-test.sh",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@strapi/plugin-users-permissions": "5.46.1",
@@ -26,6 +27,7 @@
     "jwks-rsa": "^3.1.0",
     "mysql2": "^3.11.5",
     "openid-client": "^5.7.1",
+    "patch-package": "8.0.0",
     "pg": "8.13.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

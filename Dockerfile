@@ -11,6 +11,8 @@ FROM node:20-alpine AS builder
 RUN apk add --no-cache build-base python3 vips-dev
 WORKDIR /app
 COPY package*.json ./
+# patches/ is applied by patch-package on postinstall (Media Library Photo credit field).
+COPY patches ./patches
 RUN npm ci --legacy-peer-deps
 COPY . .
 ENV NODE_ENV=production
@@ -21,6 +23,7 @@ FROM node:20-alpine AS proddeps
 RUN apk add --no-cache build-base python3 vips-dev
 WORKDIR /app
 COPY package*.json ./
+COPY patches ./patches
 RUN npm ci --omit=dev --legacy-peer-deps && npm cache clean --force
 
 # ---------- 3. Runtime ----------
