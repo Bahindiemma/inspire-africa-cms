@@ -74,11 +74,19 @@ export default {
         'app.components.Login.welcome': ' ',
         'app.components.Login.subTitle': 'Sign in to the labour-mobility CMS',
 
-        // Media Library details: the Caption field holds each photo's credit
-        // (the website reads it as "Photo By: …"), so label it for what it holds.
-        'upload.form.input.label.file-caption': 'Photo credit',
-        'upload.form.input.placeholder.file-caption': 'e.g. Qwerqu Mcbrew / Unsplash',
-        'upload.asset-details.caption': 'Photo credit',
+        // Media Library details: Caption and Photo credit are two fields side
+        // by side (2026-11-27). Both optional. The credit field itself comes
+        // from patches/@strapi+upload+5.46.1.patch; its value is saved by
+        // src/extensions/upload/strapi-server.ts.
+        'upload.form.input.label.file-caption': 'Caption',
+        'upload.form.input.placeholder.file-caption': 'One short line saying what the photo shows (optional)',
+        'upload.form.input.hint.file-caption':
+          'What or who the photo shows. Not the photographer: that goes in Photo credit. A caption set where the photo is placed wins over this one.',
+        'upload.asset-details.caption': 'Caption',
+        'upload.form.input.label.file-photo-credit': 'Photo credit',
+        'upload.form.input.placeholder.file-photo-credit': 'e.g. Qwerqu Mcbrew / Unsplash (optional)',
+        'upload.form.input.hint.file-photo-credit':
+          'Who took the photo. Shown on the website as "Photo By: …". Type only the name, not "Photo By:". Leave blank if unknown.',
 
         // Field labels — kept readable
         'Auth.form.button.login': 'Sign in',

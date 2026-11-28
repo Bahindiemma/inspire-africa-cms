@@ -38,7 +38,7 @@
     },
     "photoCredit": {
       "type": "string",
-      "description": "Photographer credit for this image, e.g. \"Qwerqu Mcbrew / Unsplash\". The site renders it over the bottom of the photo as \"Photo By: …\" — type only the name, not the \"Photo By:\" prefix. Leave blank to fall back to the image's Caption in the Media Library, then to a photographer encoded in the filename."
+      "description": "Photographer credit for this image, e.g. \"Qwerqu Mcbrew / Unsplash\". The site renders it over the bottom of the photo as \"Photo By: …\" — type only the name, not the \"Photo By:\" prefix. Leave blank to fall back to the image's Photo credit in the Media Library, then to a photographer encoded in the filename."
     },
     "photoCaption": {
       "type": "string",

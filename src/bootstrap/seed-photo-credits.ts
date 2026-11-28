@@ -2,17 +2,18 @@
  * Photo credits — materialise an attribution onto every photograph in the
  * Media Library, so the website can render "Photo By: …" over each image.
  *
- * The website reads the credit from a file's `caption` and, when that is
+ * The website reads the credit from a file's `photoCredit` and, when that is
  * empty, derives one from the filename (see the site's `lib/cms/credit.ts`).
- * This seeder writes the derived value into `caption` so that:
+ * This seeder writes the derived value into `photoCredit` (the Media
+ * Library's "Photo credit" field; `caption` is the caption) so that:
  *
  *   - editors can SEE the credit in the Media Library, and correct it there;
  *   - the credit is data, not a filename side effect, once it is set.
  *
  * Two hard rules:
  *
- *   1. **Never overwrite a caption an editor has written.** Only empty
- *      captions are filled.
+ *   1. **Never overwrite a credit an editor has written.** Only empty
+ *      photo credits are filled.
  *   2. **Never invent an attribution.** A photograph whose photographer we
  *      do not know gets no credit at all. Crediting the wrong person is
  *      worse than crediting nobody.
@@ -32,7 +33,7 @@ import type { Core } from '@strapi/strapi';
  * (`workers-hero-nurse.jpg`, `Picture 1.jpg`, `PES.png`, …) are not listed:
  * their photographers are not recorded anywhere, so they stay uncredited
  * until someone who knows supplies the names. Add them here, or simply set
- * the caption in the admin UI — both work, and the admin UI wins.
+ * the Photo credit in the admin UI — both work, and the admin UI wins.
  */
 const EXPLICIT_CREDITS: Record<string, string> = {
   // Confirmed by the CEO 2026-09-08: this is the same photograph as
@@ -68,7 +69,7 @@ function creditFromFilename(name: string): string | null {
 }
 
 export async function seedPhotoCredits(strapi: Core.Strapi) {
-  const files: Array<{ id: number; name: string; caption?: string | null; mime?: string }> =
+  const files: Array<{ id: number; name: string; photoCredit?: string | null; mime?: string }> =
     await strapi.db.query('plugin::upload.file').findMany({ limit: 1000 });
 
   let written = 0;
@@ -80,7 +81,7 @@ export async function seedPhotoCredits(strapi: Core.Strapi) {
     if (!f.mime?.startsWith('image/')) continue;
     if (/^inspire-africa-(logo|favicon)/i.test(f.name)) continue;
 
-    if (f.caption && f.caption.trim()) {
+    if (f.photoCredit && f.photoCredit.trim()) {
       kept++;
       continue;
     }
@@ -94,14 +95,14 @@ export async function seedPhotoCredits(strapi: Core.Strapi) {
 
     await strapi.db.query('plugin::upload.file').update({
       where: { id: f.id },
-      data: { caption: credit },
+      data: { photoCredit: credit },
     });
     written++;
     strapi.log.info(`[seed-photo-credits] "${f.name}" -> ${credit}`);
   }
 
   strapi.log.info(
-    `[seed-photo-credits] DONE. ${written} credited, ${kept} already had a caption, ` +
+    `[seed-photo-credits] DONE. ${written} credited, ${kept} already had a photo credit, ` +
       `${unknown} left blank (photographer unknown).`,
   );
 }

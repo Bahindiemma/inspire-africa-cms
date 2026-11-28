@@ -1,0 +1,170 @@
+diff --git a/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.js b/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.js
+index 6cc0ad8..544f27f 100644
+--- a/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.js
++++ b/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.js
+@@ -57,6 +57,7 @@ const fileInfoSchema = yup__namespace.object({
+     name: yup__namespace.string().required(),
+     alternativeText: yup__namespace.string(),
+     caption: yup__namespace.string(),
++    photoCredit: yup__namespace.string().nullable().max(255),
+     focalPoint: focalPointSchema,
+     folder: yup__namespace.number()
+ });
+@@ -125,6 +126,7 @@ const EditAssetContent = ({ onClose, asset, canUpdate = false, canCopyLink = fal
+         name: asset?.name,
+         alternativeText: asset?.alternativeText ?? undefined,
+         caption: asset?.caption ?? undefined,
++        photoCredit: asset?.photoCredit ?? undefined,
+         focalPoint: asset?.focalPoint ?? null,
+         parent: {
+             value: activeFolderId ?? undefined,
+@@ -310,6 +312,10 @@ const EditAssetContent = ({ onClose, asset, canUpdate = false, canCopyLink = fal
+                                                     }),
+                                                     !omitFields?.includes('caption') && /*#__PURE__*/ jsxRuntime.jsxs(designSystem.Field.Root, {
+                                                         name: "caption",
++                                                        hint: formatMessage({
++                                                            id: getTrad.getTrad('form.input.hint.file-caption'),
++                                                            defaultMessage: 'What or who the photo shows. Not the photographer.'
++                                                        }),
+                                                         error: errors.caption,
+                                                         children: [
+                                                             /*#__PURE__*/ jsxRuntime.jsx(designSystem.Field.Label, {
+@@ -322,8 +328,40 @@ const EditAssetContent = ({ onClose, asset, canUpdate = false, canCopyLink = fal
+                                                                 value: values.caption,
+                                                                 onChange: handleChange,
+                                                                 disabled: formDisabled,
++                                                                placeholder: formatMessage({
++                                                                    id: getTrad.getTrad('form.input.placeholder.file-caption'),
++                                                                    defaultMessage: 'One short line saying what the photo shows (optional)'
++                                                                }),
+                                                                 type: "text"
+-                                                            })
++                                                            }),
++                                                            /*#__PURE__*/ jsxRuntime.jsx(designSystem.Field.Hint, {})
++                                                        ]
++                                                    }),
++                                                    !omitFields?.includes('photoCredit') && /*#__PURE__*/ jsxRuntime.jsxs(designSystem.Field.Root, {
++                                                        name: "photoCredit",
++                                                        hint: formatMessage({
++                                                            id: getTrad.getTrad('form.input.hint.file-photo-credit'),
++                                                            defaultMessage: 'Who took the photo. Shown on the website as "Photo By: …". Leave blank if unknown.'
++                                                        }),
++                                                        error: errors.photoCredit,
++                                                        children: [
++                                                            /*#__PURE__*/ jsxRuntime.jsx(designSystem.Field.Label, {
++                                                                children: formatMessage({
++                                                                    id: getTrad.getTrad('form.input.label.file-photo-credit'),
++                                                                    defaultMessage: 'Photo credit'
++                                                                })
++                                                            }),
++                                                            /*#__PURE__*/ jsxRuntime.jsx(designSystem.TextInput, {
++                                                                value: values.photoCredit,
++                                                                onChange: handleChange,
++                                                                disabled: formDisabled,
++                                                                placeholder: formatMessage({
++                                                                    id: getTrad.getTrad('form.input.placeholder.file-photo-credit'),
++                                                                    defaultMessage: 'e.g. Qwerqu Mcbrew / Unsplash (optional)'
++                                                                }),
++                                                                type: "text"
++                                                            }),
++                                                            /*#__PURE__*/ jsxRuntime.jsx(designSystem.Field.Hint, {})
+                                                         ]
+                                                     }),
+                                                     /*#__PURE__*/ jsxRuntime.jsx(designSystem.Flex, {
+diff --git a/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.mjs b/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.mjs
+index b80a91c..fa2a99f 100644
+--- a/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.mjs
++++ b/node_modules/@strapi/upload/dist/admin/components/EditAssetDialog/EditAssetContent.mjs
+@@ -35,6 +35,7 @@ const fileInfoSchema = yup.object({
+     name: yup.string().required(),
+     alternativeText: yup.string(),
+     caption: yup.string(),
++    photoCredit: yup.string().nullable().max(255),
+     focalPoint: focalPointSchema,
+     folder: yup.number()
+ });
+@@ -103,6 +104,7 @@ const EditAssetContent = ({ onClose, asset, canUpdate = false, canCopyLink = fal
+         name: asset?.name,
+         alternativeText: asset?.alternativeText ?? undefined,
+         caption: asset?.caption ?? undefined,
++        photoCredit: asset?.photoCredit ?? undefined,
+         focalPoint: asset?.focalPoint ?? null,
+         parent: {
+             value: activeFolderId ?? undefined,
+@@ -288,6 +290,10 @@ const EditAssetContent = ({ onClose, asset, canUpdate = false, canCopyLink = fal
+                                                     }),
+                                                     !omitFields?.includes('caption') && /*#__PURE__*/ jsxs(Field.Root, {
+                                                         name: "caption",
++                                                        hint: formatMessage({
++                                                            id: getTrad('form.input.hint.file-caption'),
++                                                            defaultMessage: 'What or who the photo shows. Not the photographer.'
++                                                        }),
+                                                         error: errors.caption,
+                                                         children: [
+                                                             /*#__PURE__*/ jsx(Field.Label, {
+@@ -300,8 +306,40 @@ const EditAssetContent = ({ onClose, asset, canUpdate = false, canCopyLink = fal
+                                                                 value: values.caption,
+                                                                 onChange: handleChange,
+                                                                 disabled: formDisabled,
++                                                                placeholder: formatMessage({
++                                                                    id: getTrad('form.input.placeholder.file-caption'),
++                                                                    defaultMessage: 'One short line saying what the photo shows (optional)'
++                                                                }),
+                                                                 type: "text"
+-                                                            })
++                                                            }),
++                                                            /*#__PURE__*/ jsx(Field.Hint, {})
++                                                        ]
++                                                    }),
++                                                    !omitFields?.includes('photoCredit') && /*#__PURE__*/ jsxs(Field.Root, {
++                                                        name: "photoCredit",
++                                                        hint: formatMessage({
++                                                            id: getTrad('form.input.hint.file-photo-credit'),
++                                                            defaultMessage: 'Who took the photo. Shown on the website as "Photo By: …". Leave blank if unknown.'
++                                                        }),
++                                                        error: errors.photoCredit,
++                                                        children: [
++                                                            /*#__PURE__*/ jsx(Field.Label, {
++                                                                children: formatMessage({
++                                                                    id: getTrad('form.input.label.file-photo-credit'),
++                                                                    defaultMessage: 'Photo credit'
++                                                                })
++                                                            }),
++                                                            /*#__PURE__*/ jsx(TextInput, {
++                                                                value: values.photoCredit,
++                                                                onChange: handleChange,
++                                                                disabled: formDisabled,
++                                                                placeholder: formatMessage({
++                                                                    id: getTrad('form.input.placeholder.file-photo-credit'),
++                                                                    defaultMessage: 'e.g. Qwerqu Mcbrew / Unsplash (optional)'
++                                                                }),
++                                                                type: "text"
++                                                            }),
++                                                            /*#__PURE__*/ jsx(Field.Hint, {})
+                                                         ]
+                                                     }),
+                                                     /*#__PURE__*/ jsx(Flex, {
+diff --git a/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.js b/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.js
+index 08ba274..c275599 100644
+--- a/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.js
++++ b/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.js
+@@ -40,6 +40,7 @@ const editAssetRequest = (asset, file, signal, onProgress, post)=>{
+     formData.append('fileInfo', JSON.stringify({
+         alternativeText: asset.alternativeText,
+         caption: asset.caption,
++        photoCredit: asset.photoCredit,
+         focalPoint: asset.focalPoint,
+         folder: asset.folder,
+         name: asset.name
+diff --git a/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.mjs b/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.mjs
+index 61c2c38..e042278 100644
+--- a/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.mjs
++++ b/node_modules/@strapi/upload/dist/admin/hooks/useEditAsset.mjs
+@@ -19,6 +19,7 @@ const editAssetRequest = (asset, file, signal, onProgress, post)=>{
+     formData.append('fileInfo', JSON.stringify({
+         alternativeText: asset.alternativeText,
+         caption: asset.caption,
++        photoCredit: asset.photoCredit,
+         focalPoint: asset.focalPoint,
+         folder: asset.folder,
+         name: asset.name
